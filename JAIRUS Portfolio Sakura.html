@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101327">
+<title>My Portfolio | Jairus Ethan S. Almendras</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#101327;--panel:#202548;--panel2:#191d3b;--pink:#ff9fc9;--lav:#c2a6ff;--text:#fff;--muted:#d0cddd}
+html{scroll-behavior:smooth}
+body{font-family:Arial,sans-serif;background:radial-gradient(ellipse at 15% 10%,#34264e 0%,transparent 38%),radial-gradient(ellipse at 85% 80%,#25234c 0%,transparent 42%),var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden;cursor:default}
+button{font:inherit}
+header{position:relative;padding:28px 20px;text-align:center;background:linear-gradient(135deg,#191d3bdf,#30254bdf);border-bottom:1px solid #ffb6d533;box-shadow:0 8px 35px #0003;z-index:2;backdrop-filter:blur(8px)}
+header h1{color:var(--lav);letter-spacing:2px;text-shadow:0 0 22px #b69cff55}
+header p{margin-top:10px;color:#ddd0e8}
+.container{max-width:1100px;margin:auto;padding:30px 20px;position:relative;z-index:1}
+.home{text-align:center;padding:45px 10px}
+.home h2{font-size:clamp(27px,4vw,36px);color:#e0cfff;margin-bottom:15px;text-shadow:0 0 20px #c2a6ff55}
+.home>p{color:#e0dce9;line-height:1.7}
+.modules{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:20px;margin-top:24px}
+.module{position:relative;overflow:hidden;background:linear-gradient(145deg,#292d55,#1d2142);border:1px solid #8e7bc966;padding:30px 15px;border-radius:17px;text-align:center;cursor:pointer;transition:transform .35s,background .35s,border-color .35s,box-shadow .35s;box-shadow:0 8px 22px #0002;isolation:isolate}
+.module:before{content:"";position:absolute;inset:-80% -30%;background:linear-gradient(110deg,transparent 40%,#ffffff18 50%,transparent 60%);transform:translateX(-100%) rotate(12deg);transition:transform .7s;z-index:-1}
+.module:hover{transform:translateY(-9px) scale(1.025);background:linear-gradient(145deg,#433b70,#29254f);border-color:#ffafd9;box-shadow:0 15px 35px #ff9fc926,0 0 0 1px #c2a6ff22}
+.module:hover:before{transform:translateX(100%) rotate(12deg)}
+.module h3{color:#dfcaff;margin-bottom:10px;font-size:19px}
+.module p{color:#e0dce9;line-height:1.5;font-size:14px}
+.module small{color:var(--pink);letter-spacing:1px}
+.page{display:none;background:linear-gradient(145deg,#252a50f5,#1b2041f5);padding:clamp(22px,4vw,36px);border:1px solid #a28bd966;border-radius:18px;min-height:330px;box-shadow:0 18px 50px #0004;animation:pageIn .45s ease both}
+.page h2{color:#dfcaff;margin-bottom:20px;line-height:1.4}
+.page p{line-height:1.8;margin-bottom:15px;color:#eee9f5}
+#moduleContent{padding:17px;background:#ffffff09;border-left:3px solid var(--pink);border-radius:0 10px 10px 0;margin:18px 0;color:#eee9f5;line-height:1.8}
+button{padding:12px 20px;background:linear-gradient(135deg,#a17bea,#805bd2);color:white;border:1px solid #ffffff20;border-radius:9px;cursor:pointer;margin:10px 5px 0 0;transition:transform .2s,filter .2s,box-shadow .2s}
+button:hover{filter:brightness(1.13);transform:translateY(-2px);box-shadow:0 7px 18px #9b7be955}
+button:active{transform:scale(.96)}
+footer{text-align:center;padding:25px;color:#c3bbd0;position:relative;z-index:1}
+
+/* Editable portfolio additions — existing theme remains unchanged */
+.editor-tools{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.editor-tools button{margin:0}
+.edit-field{width:100%;display:block;background:#171c3b;color:#fff;border:1px solid #8e7bc966;border-radius:9px;padding:12px 14px;margin:9px 0 14px;font:14px/1.7 Arial,sans-serif;outline:none;transition:border-color .2s,box-shadow .2s}
+.edit-field:focus{border-color:#ffafd9;box-shadow:0 0 0 3px #ff9fc91c}
+.edit-field::placeholder{color:#bcb5ce}
+textarea.edit-field{min-height:180px;resize:vertical}
+.edit-label{display:block;color:#dfcaff;font-size:13px;font-weight:bold;margin-top:12px}
+.save-status{font-size:12px;color:#ffb6d9;align-self:center;margin-left:4px}
+.edit-hint{font-size:12px;color:#c3bbd0;margin:8px 0 12px}
+
+#effects{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:5}
+.falling{position:absolute;top:-45px;left:var(--left);font-size:var(--size);opacity:0;animation:fall var(--duration) linear var(--delay) forwards;filter:drop-shadow(0 2px 5px #ff9fc955);will-change:transform}
+.falling.petal{font-size:var(--size);color:#ffd4e6}
+@keyframes fall{0%{transform:translate3d(0,-8vh,0) rotate(0deg);opacity:0}10%{opacity:var(--opacity)}50%{transform:translate3d(var(--drift),50vh,0) rotate(230deg)}100%{transform:translate3d(calc(var(--drift)*-.5),112vh,0) rotate(520deg);opacity:0}}
+#cursorGlow{position:fixed;left:0;top:0;width:190px;height:190px;border-radius:50%;pointer-events:none;z-index:0;background:radial-gradient(circle,#ff9fc91c 0%,#c2a6ff0b 38%,transparent 70%);transform:translate(-50%,-50%);transition:opacity .2s;will-change:left,top}
+.cursor-dot{position:fixed;width:8px;height:8px;border-radius:50%;background:#ffb6d9;box-shadow:0 0 12px 4px #ff9fc966;pointer-events:none;z-index:8;transform:translate(-50%,-50%);opacity:0;transition:opacity .2s}
+.spark{position:fixed;pointer-events:none;z-index:9;color:var(--pink);font-size:18px;animation:sparkle .75s ease-out forwards;text-shadow:0 0 12px #ff9fc9}
+@keyframes sparkle{0%{opacity:0;transform:translate(-50%,-50%) scale(.4) rotate(0)}25%{opacity:1}100%{opacity:0;transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) scale(1.5) rotate(100deg)}}
+@keyframes pageIn{from{opacity:0;transform:translateY(16px) scale(.99)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(max-width:600px){header{padding:23px 14px}header h1{font-size:21px}.container{padding:20px 14px}.home{padding:35px 5px}.modules{grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:13px}.module{padding:24px 12px}.module h3{font-size:17px}#cursorGlow,.cursor-dot{display:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}.falling{display:none}}
+</style>
+</head>
+<body>
+<div id="cursorGlow"></div><div class="cursor-dot" id="cursorDot"></div><div id="effects" aria-hidden="true"></div>
+<header>
+  <h1>MY Portfolio</h1>
+  <p>My Learning Journey | Modules 1–10</p>
+</header>
+
+<div class="container">
+<section id="home" class="home">
+  <h2>Welcome to My Portfolio! ♡</h2>
+  <p>Hello! I am Jairus Ethan S. Almendras.</p>
+  <p>Explore my learning journey through Modules 1–10.</p>
+  <br>
+  <div class="modules" id="moduleList"></div>
+</section>
+
+<section id="modulePage" class="page">
+  <h2 id="moduleTitle"></h2>
+  <p id="moduleDescription"></p>
+  <div id="moduleContent">
+    <label class="edit-label" for="activityTitle">Activity title</label>
+    <input class="edit-field" id="activityTitle" placeholder="Type your activity title here...">
+    <label class="edit-label" for="activityText">Your activities, answers, and reflections</label>
+    <textarea class="edit-field" id="activityText" placeholder="Start writing your module content here..."></textarea>
+    <p class="edit-hint">You can write directly in these boxes. Remember to save your work.</p>
+    <div class="editor-tools">
+      <button type="button" onclick="saveModule()">♡ Save my writing</button>
+      <span class="save-status" id="saveStatus" aria-live="polite"></span>
+    </div>
+  </div>
+  <button onclick="goHome()">⌂ Home</button>
+  <button onclick="previousModule()">← Previous</button>
+  <button onclick="nextModule()">Next →</button>
+</section>
+</div>
+
+<footer>© 2026 My Personal Portfolio | Made with ♡</footer>
+
+<script>
+let currentModule = 1;
+const modules = [
+  "Introduction to NSTP",
+  "Nationalism & Citizenship Training",
+  "Drug and Substance Abuse Prevention and Control",
+  "Disaster Awareness and Preparedness Management",
+  "Environmental Awareness and Protection",
+  "National Security",
+  "Volunteerism",
+  "Peace Education",
+  "Gender and Development",
+  "Introduction to Community Based Engagement"
+];
+const descriptions = [
+  "Welcome to my first module. This section introduces my portfolio.",
+  "This module contains my learning objectives and goals.",
+  "This section contains my third module activities.",
+  "This section contains my fourth module activities.",
+  "This section contains my fifth module activities.",
+  "This section contains my sixth module activities.",
+  "This section contains my seventh module activities.",
+  "This section contains my eighth module activities.",
+  "This section contains my ninth module activities.",
+  "This section contains my tenth module activities."
+];
+
+const reflections = [
+ "At first, I believed NSTP was just another subject to pass before moving on to my major courses. Module 1 changed that view. Studying the path from the National Defense Act of 1935 to Republic Act No. 9163 helped me see that the country keeps adjusting how young people can serve, and that today I can choose between CWTS, LTS, and ROTC. For me, nation-building starts small: helping at home, joining community activities, and showing discipline and respect. I can also use whatever skills I have to help others, such as tutoring younger students.",
+ "Module 2 made me realize that rights and responsibilities cannot be separated. Learning about the Bill of Rights showed me how the Constitution protects me, but it also reminded me to speak truthfully and not spread false information online. The Filipino core values of Maka-Diyos, Maka-Tao, Maka-Bayan, and Maka-Kalikasan give me a guide for how to act every day. I also learned that anyone can lead by example and that voting is a duty to be taken seriously. When I vote, I will study the candidates and refuse any offer of money for my vote.",
+ "Before this module, I only knew that drugs are dangerous. Now I understand how they harm the body, the mind, family relationships, and the future of a young person. I learned that curiosity, stress, and peer pressure are common reasons people start, but they are never a good excuse. Republic Act No. 9165 showed me that fighting drugs also includes prevention and rehabilitation, not just punishment. I will protect myself by choosing good friends, keeping busy with healthy activities, and asking for help when problems feel heavy. I also want to be someone a struggling friend can trust.",
+ "Living in a country that faces typhoons, floods, and earthquakes, Module 4 felt very real to me. I learned that a hazard becomes a disaster when people are vulnerable and unprepared, so preparation matters as much as rescue. Republic Act No. 10121 pushes communities to plan ahead, hold drills, and work together. At home, I can help prepare a go-bag, learn the evacuation route, and keep emergency numbers handy. In the community, I can take part in drills and help spread correct warnings. Being ready is a way of caring for my family and neighbors.",
+ "Module 5 taught me that the garbage we throw away and the electricity we waste do not simply disappear; they come back to us as floods, pollution, and a warming climate. I learned about laws such as the Ecological Solid Waste Management Act and the principle that everything must go somewhere. I realized that big environmental change begins with habits: segregating waste, bringing my own bottle and bag, turning off unused lights, and planting trees when I can. I also want to encourage my family and classmates to do the same, because protecting nature is a duty we owe to future generations.",
+ "I used to think national security was only about soldiers and weapons. Module 6 showed me that it also covers a strong economy, a clean environment, good governance, unity among cultures, and the well-being of every person. The idea of human security means a nation is only truly safe when its people are free from fear and want. As a student, I can contribute by obeying laws, respecting different cultures, avoiding fake news and cyberbullying, and joining community service. Small acts of discipline and peace add up to a stronger country.",
+ "Module 7 helped me understand that real volunteering comes from the heart. A volunteer serves freely, does not expect payment, and works with the community instead of just for it. This reminds me of bayanihan, the Filipino habit of helping one another, especially during calamities. I learned that laws such as the Volunteer Act of 2007 support this spirit. I want to give my time to clean-up drives, tutoring, and relief packing, and to keep volunteering even after the NSTP requirement ends. The skills and friendships I gain are a bonus to the joy of helping.",
+ "Module 8 showed me that peace begins with respect for human rights. The Universal Declaration of Human Rights says that every person is born free and equal in dignity, and I can see how this applies to my daily life, from how I treat classmates to how I behave online. Peace is not only the absence of war; it is fairness, safety, and equal respect for everyone. I will do my part by avoiding bullying and hate speech, listening before judging, and solving disagreements calmly. If everyone practiced this, our school and community would be much more peaceful.",
+ "This module opened my eyes to how gender stereotypes limit people. I learned the difference between sex and gender, and between equality and equity, and why everyone deserves fair opportunities regardless of gender. I also learned the facts about HIV and other infections, including how they are and are not transmitted, and that stigma only keeps people from seeking help. I will practice respect for everyone, challenge unfair jokes and assumptions, and share accurate health information. Treating people with dignity is a simple but powerful way to help build an inclusive community.",
+ "Module 10 taught me to see a community as more than a location. It is made up of people with shared experiences, values, and needs, and no two communities are exactly alike. Learning about poverty in the Philippines, especially among farmers, fisherfolk, and Indigenous Peoples, helped me see how many problems, such as low income, lack of education, and disasters, are connected. Before helping, I should observe and listen so that my projects match what people truly need. I hope to serve in ways that empower the community and respect its culture and dignity."
+];
+const moduleList = document.getElementById("moduleList");
+modules.forEach((module, index) => {
+  const card = document.createElement("div");
+  card.className = "module";
+  card.innerHTML = `<h3>Module ${index + 1}</h3><p></p><br><small>CLICK HERE →</small>`;
+  card.querySelector("p").textContent = module;
+  card.addEventListener("click", () => { clickBurst(window.innerWidth/2, window.innerHeight/2); openModule(index + 1); });
+  moduleList.appendChild(card);
+});
+
+function openModule(number) {
+  currentModule = number;
+  document.getElementById("home").style.display = "none";
+  const page = document.getElementById("modulePage");
+  page.style.display = "block";
+  page.style.animation = "none"; void page.offsetWidth; page.style.animation = "";
+  document.getElementById("moduleTitle").innerText = "Module " + number + ": " + modules[number - 1];
+  document.getElementById("moduleDescription").innerText = descriptions[number - 1];
+  document.getElementById("moduleContent").innerHTML = `
+    <label class="edit-label" for="activityTitle">Activity title</label>
+    <input class="edit-field" id="activityTitle" placeholder="Type your activity title here...">
+    <label class="edit-label" for="activityText">Your activities, answers, and reflections</label>
+    <textarea class="edit-field" id="activityText" placeholder="Start writing your Module ${number} content here..."></textarea>
+    <p class="edit-hint">You can write directly in these boxes. Remember to save your work.</p>
+    <div class="editor-tools">
+      <button type="button" onclick="saveModule()">♡ Save my writing</button>
+      <span class="save-status" id="saveStatus" aria-live="polite"></span>
+    </div>`;
+  loadModule(number);
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+function goHome() {
+  if(document.getElementById("activityText")) saveModule();
+  document.getElementById("modulePage").style.display = "none";
+  document.getElementById("home").style.display = "block";
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+function nextModule() { if (currentModule < 10) { saveModule(); openModule(currentModule + 1); } }
+function previousModule() { if (currentModule > 1) { saveModule(); openModule(currentModule - 1); } }
+document.addEventListener("keydown",event=>{
+  if((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==="s"&&document.getElementById("modulePage").style.display==="block"){
+    event.preventDefault();saveModule();
+  }
+});
+
+
+// Save each module's writing in this browser using localStorage.
+function moduleStorageKey(number){return "jairusPortfolioModule_"+number}
+function saveModule(){
+  const title=document.getElementById("activityTitle");
+  const text=document.getElementById("activityText");
+  if(!title||!text)return;
+  const data={title:title.value, text:text.value};
+  localStorage.setItem(moduleStorageKey(currentModule),JSON.stringify(data));
+  const status=document.getElementById("saveStatus");
+  if(status)status.textContent="Saved successfully ♡";
+}
+function loadModule(number){
+  const title=document.getElementById("activityTitle");
+  const text=document.getElementById("activityText");
+  if(!title||!text)return;
+  try{
+    const saved=JSON.parse(localStorage.getItem(moduleStorageKey(number))||"null");
+    title.value=saved?saved.title:"Module "+number+" Reflection";
+    text.value=saved?saved.text:reflections[number-1];
+  }catch(error){
+    title.value="Module "+number+" Reflection";text.value=reflections[number-1];
+  }
+}
+
+// Gentle falling pink hearts and sakura petals.
+const effects = document.getElementById("effects");
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+function makeFalling(){
+  if(reducedMotion || document.hidden) return;
+  const el=document.createElement("span");
+  const isHeart=Math.random()<.48;
+  el.className="falling"+(isHeart?"":" petal");
+  el.textContent=isHeart?(Math.random()<.5?"♥":"♡"):(Math.random()<.5?"🌸":"✿");
+  el.style.setProperty("--left",Math.random()*100+"vw");
+  el.style.setProperty("--size",(12+Math.random()*15)+"px");
+  el.style.setProperty("--duration",(8+Math.random()*9)+"s");
+  el.style.setProperty("--delay","0s");
+  el.style.setProperty("--drift",(-70+Math.random()*140)+"px");
+  el.style.setProperty("--opacity",(.38+Math.random()*.45).toFixed(2));
+  effects.appendChild(el);
+  setTimeout(()=>el.remove(),18000);
+}
+if(!reducedMotion){for(let i=0;i<12;i++)setTimeout(makeFalling,i*500);setInterval(makeFalling,850);}
+
+// Mouse glow, tiny trailing sparkle and click burst.
+const glow=document.getElementById("cursorGlow"),dot=document.getElementById("cursorDot");
+let lastTrail=0;
+window.addEventListener("pointermove",e=>{
+  glow.style.left=e.clientX+"px";glow.style.top=e.clientY+"px";
+  dot.style.left=e.clientX+"px";dot.style.top=e.clientY+"px";dot.style.opacity="1";
+  if(!reducedMotion && Date.now()-lastTrail>85 && e.pointerType==="mouse"){
+    lastTrail=Date.now();
+    const s=document.createElement("span");s.className="spark";s.textContent=Math.random()<.5?"✧":"·";
+    s.style.left=e.clientX+"px";s.style.top=e.clientY+"px";
+    s.style.setProperty("--x",(Math.random()*24-12)+"px");s.style.setProperty("--y",(Math.random()*24-12)+"px");
+    document.body.appendChild(s);setTimeout(()=>s.remove(),800);
+  }
+});
+window.addEventListener("pointerdown",e=>clickBurst(e.clientX,e.clientY));
+function clickBurst(x,y){
+  if(reducedMotion)return;
+  for(let i=0;i<7;i++){
+    const s=document.createElement("span");s.className="spark";s.textContent=["♥","✿","✧"][i%3];
+    s.style.left=x+"px";s.style.top=y+"px";
+    const angle=(Math.PI*2*i)/7,dist=28+Math.random()*24;
+    s.style.setProperty("--x",Math.cos(angle)*dist+"px");s.style.setProperty("--y",Math.sin(angle)*dist+"px");
+    document.body.appendChild(s);setTimeout(()=>s.remove(),800);
+  }
+}
+</script>
+</body>
+</html>
